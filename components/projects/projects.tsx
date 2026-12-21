@@ -39,7 +39,7 @@ const PROJECTS: Project[] = [
     meta: <T en="Coming soon" fr="Bientôt disponible" />,
     imageRatio: 1352 / 764,
     image: "/hifd.png",
-      imageAlt: "Hifd app dashboard",
+    imageAlt: "Hifd app dashboard",
   },
 ];
 
