@@ -17,7 +17,8 @@ export function Hero(): ReactNode {
             <p className="text-[20px] leading-tight tracking-tight font-medium text-foreground">
               <T en="Hey" fr="Salut" />
               , 
-              <T en="I’m Said" fr="moi c’est Said" />
+              
+              <T en=" I’m Said" fr="moi c’est Said" />
             </p>
 
             <h1 className="text-[2.75rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[2.5rem] lg:text-[3.25rem]">
