@@ -44,16 +44,27 @@ export function ContactCard(): ReactNode {
                     href="mailto:chekrisaid87@gmail.com"
                     label="Email"
                     lucideIcon={Mail}
+                    fillClass="bg-[#ea4335]"
+                    iconHoverClass="group-hover:text-white"
+                    tooltipClass="bg-[#ea4335] text-white"
+
                   />
                   <SocialIcon
                     href="https://www.linkedin.com/in/said-chekri-c87"
                     label="LinkedIn"
                     imageSrc="/linkedin.svg"
+                    fillClass="bg-[#0a66c2]"
+                    iconHoverClass="group-hover:text-white"
+                    tooltipClass="bg-[#0a66c2] text-white"
+
                   />
                   <SocialIcon
-                    href="https://github.com/chekri-said"
+                    href="https://github.com/chekri-said"   
                     label="GitHub"
                     lucideIcon={Github}
+                    fillClass="bg-foreground"
+                    iconHoverClass="group-hover:text-background"
+                    tooltipClass="bg-foreground text-background"
                   />
                 </div>
                 <div className="flex flex-col items-center gap-1 text-center">
@@ -73,40 +84,60 @@ export function ContactCard(): ReactNode {
   );
 }
 
+// Hover animation adapted from Uiverse.io by WAIOKYERE - https://uiverse.io/WAIOKYERE/tidy-fireant-24
+// MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta), WAIOKYERE (Samuel Wai Okyere)
 function SocialIcon({
   href,
   label,
   lucideIcon: LucideIcon,
   imageSrc,
+  fillClass,
+  iconHoverClass,
+  tooltipClass,
 }: {
   href: string;
   label: string;
   lucideIcon?: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   imageSrc?: string;
+  fillClass: string;
+  iconHoverClass: string;
+  tooltipClass: string;
 }): ReactNode {
   const isExternal = href.startsWith("http");
   const props = isExternal
     ? { target: "_blank", rel: "noopener noreferrer" }
     : {};
   return (
-    <Link
-      href={href}
-      aria-label={label}
-      className="border-foreground/8 hover:border-foreground/15 focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-background text-foreground/70 transition-colors hover:text-foreground"
-      {...props}
-    >
-      {LucideIcon ? (
-        <LucideIcon className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-      ) : imageSrc ? (
-        <Image
-          src={imageSrc}
-          alt=""
-          width={14}
-          height={14}
+    <div className="group relative">
+      <Link
+        href={href}
+        aria-label={label}
+        className={`border-foreground/8 hover:border-foreground/15 focus-ring relative inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border bg-background text-foreground/70 transition-all duration-300 ease-in-out ${iconHoverClass}`}
+        {...props}
+      >
+        <span
           aria-hidden="true"
-          className="max-h-[14px] max-w-[14px] object-contain dark:invert"
+          className={`absolute bottom-0 left-0 h-0 w-full transition-all duration-300 ease-in-out group-hover:h-full group-focus-within:h-full motion-reduce:transition-none ${fillClass}`}
         />
-      ) : null}
-    </Link>
+        {LucideIcon ? (
+          <LucideIcon className="relative z-10 h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+        ) : imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt=""
+            width={14}
+            height={14}
+            aria-hidden="true"
+            className="relative z-10 max-h-[14px] max-w-[14px] object-contain transition-[filter] duration-300 group-hover:invert dark:invert"
+          />
+        ) : null}
+      </Link>
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 rounded-full px-2.5 py-1 text-[13px] whitespace-nowrap opacity-0 invisible transition-all duration-300 ease-in-out group-hover:-top-9 group-hover:visible group-hover:opacity-100 group-focus-within:-top-9 group-focus-within:visible group-focus-within:opacity-100 motion-reduce:transition-none ${tooltipClass}`}
+      >
+        {label}
+      </span>
+    </div>
   );
 }
